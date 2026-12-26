@@ -213,7 +213,7 @@ function recall(box,items){const it=[...items];let i=0;const go=()=>{if(i>=it.le
 function old(u){const k=B.indexOf(u),a=B.slice(0,k).filter(x=>x.d?.length).slice(-3).flatMap(x=>x.d.map(d=>L==='es'?[d[2],d[0]]:[d[2],d[0],d[1]]));return shuf(a).slice(0,4)}
 /* 대화에서 오늘 단어를 비워 놓는 문제 */
 function cloze(u){const out=[];for(const d of shuf(u.d)){for(const v of shuf(u.v)){const w=v[0],hit=L==='zh'?d[3]?.includes(w):new RegExp('(^|[^a-záéíóúüñ])'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^a-záéíóúüñ])','i').test(d[0]);if(!hit||out.some(o=>o.ans===w))continue;
- const i=d[0].toLowerCase().indexOf(w.toLowerCase()),ops=shuf([w,...pick(u.v.filter(x=>x[0]!==w&&x[0].length>1===w.length>1).map(x=>x[0]),3)]);out.push({l:L,say:d[0],q:`<div class="t" lang="${LG}">${d[0].slice(0,i)}<b>____</b>${d[0].slice(i+w.length)}</div><div class="m">${d[2]}</div>`,ans:w,ops,show:d[0]});break}if(out.length>5)break}return out}
+ const i=d[0].toLowerCase().indexOf(w.toLowerCase()),ops=shuf([w,...pick(u.v.filter(x=>!x[0].toLowerCase().includes(w.toLowerCase())&&!w.toLowerCase().includes(x[0].toLowerCase())).map(x=>x[0]),3)]);out.push({l:L,say:d[0],q:`<div class="t" lang="${LG}">${d[0].slice(0,i)}<b>____</b>${d[0].slice(i+w.length)}</div><div class="m">${d[2]}</div>`,ans:w,ops,show:d[0]});break}if(out.length>5)break}return out}
 const sect=(X,h,html)=>{const e=document.createElement('section');e.innerHTML=`<h2>${h}</h2>${html||''}`;X.append(e);return e};
 function extra(X,u,step){
  if(step==='대화'){const o=old(u);if(o.length){const e=document.createElement('details');e.className='card';e.innerHTML='<summary style="font-size:16px">시작 전에: 지난 문장 꺼내기</summary><div></div>';X.prepend(e);e.ontoggle=()=>{const b=e.lastElementChild;if(e.open&&!b.innerHTML)recall(b,o)}}
