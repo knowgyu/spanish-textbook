@@ -12,15 +12,15 @@ const mk=t=>L!=='es'?t:t.replace(/[a-záéíóúüñ]+/gi,w=>{const x=w.toLowerC
 const Tv=v=>`<div class="t" lang="${LG}">${v[3]?`<span class="art">${v[3]}</span> `:''}${mk(v[0])}</div>${L==='zh'&&v[1]?`<div class="py">${v[1]}</div>`:''}`,sv=v=>(v[3]?v[3]+' ':'')+v[0];
 /* 회차별 교안: [이름, 목표, 진행 순서] */
 const ST=[
-['대화','대화를 듣고 무슨 상황인지 안다',['뜻을 가린 채 전체를 두 번 듣는다','뜻을 보고 무슨 상황인지 확인한다','따라 말하기를 누르고 한 줄에 두 번씩 바로 따라 말한다']],
-['단어','오늘 단어를 소리만 듣고 알아듣는다',['하나씩 듣고 따라 읽는다','뜻을 가리고 떠올려 본다','아래 확인 문제를 푼다. 끝내면 복습에 들어간다']],
-['문형','문형 두 가지로 새 문장을 만든다',['설명과 예문을 읽고 소리 내어 읽는다','예문의 단어 하나를 바꿔 내 문장을 만든다','단어를 순서대로 눌러 문장을 조립한다']],
-['듣기·읽기','들은 말과 짧은 글을 이해한다',['눈을 감고 대화 전체를 한 번 듣는다','문제를 풀며 들은 문장을 조립한다','짧은 글을 뜻을 가린 채 읽고 질문에 답한다']],
-['쓰기','한국어만 보고 문장을 쓴다',['한국어를 보고 먼저 소리 내어 말한다','글로 쓴 뒤 답과 비교한다','틀린 문장만 한 번 더 쓴다']],
-['말하기','대본 없이 이 상황을 해낸다',['상대 역할의 말을 듣고 내 차례에 대답한다','아래 과제를 1분 동안 혼자 말한다','녹음해서 들어 보고 어색한 곳 하나만 고쳐 다시 말한다']]];
-const SS=[['소리 익히기','소리의 차이를 알고 따라 한다',['설명을 읽고 소리를 듣는다','거울을 보며 다섯 번씩 따라 한다','비슷한 한국어 소리와 어떻게 다른지 느껴 본다']],['구별하기','듣고 어느 소리인지 고른다',['열두 문제를 듣고 고른다','90%를 넘을 때까지 날마다 다시 한다']]];
-const RS=[['돌아보기','할 수 있는 것과 아직인 것을 가른다',['항목마다 소리 내어 실제로 해 본다','아직인 과는 말하기 회차를 다시 한다']],['종합 문제','배운 과를 힌트 없이 푼다',['스무 문제를 푼다','80%가 안 되면 이번 주는 새 과를 미루고 복습한다']]];
-const XS=[['듣기와 읽기','이 단계의 말과 글을 이해한다',['서른 문제를 쉬지 않고 푼다','80%를 넘으면 통과다']],['문장 만들기','배운 문형으로 문장을 만든다',['스무 문장을 조립한다','틀린 문형은 그 과의 3회로 돌아가 복습한다']],['말하기 점검','이 단계의 상황을 대본 없이 해낸다',['과제 다섯 개를 하나씩 1분 동안 말한다','아직인 과제는 그 과의 6회를 다시 한다']]];
+['대화','어떤 상황인지 알아들어요',['뜻을 가리고 두 번 듣기','뜻 확인하기','따라 말하기']],
+['단어','소리만 듣고 알아들어요',['듣고 따라 읽기','뜻 가리고 떠올리기','확인 문제 풀기 (단어가 복습에 담겨요)']],
+['문형','문형 두 개로 새 문장을 만들어요',['예문 소리 내어 읽기','단어 하나 바꿔 내 문장 만들기','문장 조립하기']],
+['듣기·읽기','말과 짧은 글을 이해해요',['눈 감고 대화 듣기','들은 문장 조립하기','짧은 글 읽고 답하기']],
+['쓰기','한국어를 보고 써요',['먼저 소리 내어 말하기','쓰고 답과 비교하기','틀린 문장 다시 쓰기']],
+['말하기','대본 없이 말해요',['상대 말 듣고 대답하기','과제를 1분 말하기','녹음 듣고 한 곳 고치기']]];
+const SS=[['소리 익히기','소리를 구별하고 따라 해요',['설명 읽고 듣기','다섯 번씩 따라 하기','한국어 소리와 비교하기']],['구별하기','듣고 골라요',['열두 문제 풀기','90%가 안 되면 다음에 한 번 더']]];
+const RS=[['돌아보기','된 것과 아직인 것을 나눠요',['하나씩 소리 내어 해 보기','아직인 과는 말하기 다시 하기']],['종합 문제','힌트 없이 풀어요',['스무 문제 풀기','80%가 안 되면 복습부터']]];
+const XS=[['듣기와 읽기','이 단계의 말과 글을 이해해요',['서른 문제 풀기','80%를 넘으면 통과']],['문장 만들기','배운 문형으로 만들어요',['스무 문장 조립하기','틀린 문형은 그 과에서 다시']],['말하기 점검','대본 없이 해 봐요',['과제 다섯 개를 1분씩 말하기','아직인 것은 그 과에서 다시']]];
 const steps=u=>u.r===2?XS:u.r?RS:u.s?.length?SS:ST;
 const day=(d=new Date())=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 const isDone=(u,i)=>!!S.done[u.id+'.'+i],fin=u=>steps(u).every((_,i)=>isDone(u,i));
@@ -81,28 +81,30 @@ function home(){const d=due().length,rd=S.rev[day()]||0,n=next(),u=n?.u;
  const x=!u?null:u===B[0]&&L==='zh'?['你好','nǐ hǎo']:u.d?.length?u.d[0]:u.s?.length?[u.s[0][2],u.s[0][3]]:null,key=L==='zh'?x&&[...x[0]].filter(c=>/[\u4e00-\u9fff]/.test(c)):0;
  const py=x&&x[1];
  const q=!u?`<span class="q">모두 마쳤어요</span>`:!x||u.ab?`<span class="q">${u.ab?'¡Hola!':u.t}</span>`:key&&key.length<8?`<span class="cells" lang="zh-CN">${key.map(c=>`<b>${c}</b>`).join('')}</span><span class="py" style="color:inherit;font-size:19px">${py}</span>`:`<span class="q" lang="${LG}">${L==='es'?mk(x[0]):x[0]}</span>`;
- A.innerHTML=`<a class="hero" href="${u?`#unit-${u.id}-${n.i+1}`:'#exam'}"><span>${u?`${lab(u.lv)} ${no(u)}과${doneToday()?', 오늘 했어요':''}`:SITE.name}</span>${q}<span class="k">${u?`<b>${u.t}</b><br>${u.goal}`:'이제 시험 연습으로 실력을 확인해 보세요'}</span><span class="s">${u?(n.i||u!==B[0]?`${n.i+1}회 ${steps(u)[n.i][0]} 이어서`:'첫 과 시작하기'):'시험 연습'}</span></a>
+ const fresh=u===B[0]&&!n.i&&!S.set.ot;
+ A.innerHTML=`<a class="hero" href="${fresh?'#ot':u?`#unit-${u.id}-${n.i+1}`:'#exam'}"><span>${u?`${lab(u.lv)} ${no(u)}과${doneToday()?', 오늘 했어요':''}`:SITE.name}</span>${q}<span class="k">${u?`<b>${u.t}</b><br>${u.goal}`:'이제 시험 연습으로 실력을 확인해 보세요'}</span><span class="s">${fresh?'OT부터 보기':u?(n.i||u!==B[0]?`${n.i+1}회 ${steps(u)[n.i][0]} 이어서`:'첫 과 시작하기'):'시험 연습'}</span></a>
  ${d||rd?`<div class="row sp" style="padding:18px 0 4px"><span>${d?`복습할 단어 ${Math.min(d,30)}개`:'오늘 복습을 마쳤어요'}</span>${d?'<a class="b p" href="#review">복습하기</a>':''}</div>`:''}
  <h2>지금 어디쯤인가요</h2><div class="path">${LV.map(v=>{const us=B.filter(u=>u.lv===v[0]),c=us.filter(fin).length;return`<a href="#plan"><span><b>${v[1]}</b><br><span class="m">${v[2]}</span></span><span class="m">${c}/${us.length}과</span><span class="bar" role="img" aria-label="${us.length}과 가운데 ${c}과 완료"><i style="width:${c/us.length*100}%"></i></span></a>`}).join('')}</div>
  <h2>따로 연습하기</h2><div class="lk">${SITE.links.map(x=>`<a href="${x[0]}"><b>${x[1]}</b><span class="m">${x[2]}</span></a>`).join('')}</div>
  <details class="card" style="margin-top:20px"><summary style="font-size:16px">소리가 안 나나요?</summary><p class="m">이 기기의 ${SITE.nm} 음성: ${vs().length?vs().length+'개를 찾았어요.':'찾지 못했어요. 기기 설정의 텍스트 음성 변환(TTS)에서 '+SITE.vo+'를 내려받으면 소리가 나요.'} 무음 모드와 소리 크기도 확인해 주세요.</p><button data-say="${SITE.hi}">들어 보기</button></details>`}
 /* 과정 */
 function plan(){scrollTo(0,0);const cur=next()?.u;
- A.innerHTML=`<h1>과정</h1><p>${SITE.intro} 이미 아는 과는 건너뛰어도 되고, 쉬어도 밀리지 않아요. <a href="#guide">공부하는 법 보기</a></p>`+LV.map(v=>{const us=B.filter(u=>u.lv===v[0]),c=us.filter(fin).length;
+ A.innerHTML=`<h1>과정</h1><p>${SITE.intro}</p>`+LV.map(v=>{const us=B.filter(u=>u.lv===v[0]),c=us.filter(fin).length;
  return`<details class="card" ${cur?.lv===v[0]?'open':''}><summary>${v[1]} <span class="m">${us.length}과</span></summary><p><b>목표</b> ${v[2]}<br><b>통과 기준</b> ${v[3]}</p><div class="bar" role="img" aria-label="${us.length}과 가운데 ${c}과 완료"><i style="width:${c/us.length*100}%"></i></div><div style="margin-top:12px">${us.map(u=>`<a href="#unit-${u.id}" class="u ${u===cur?'now':''}"><small>${no(u)}과</small><span><b>${u.t}</b><br><span class="m">${u.goal}${u.g?.length?'<br>문형: '+u.g.map(g=>g[0]).join(', '):''}</span></span><span class="m">${fin(u)?'<span class="ck" aria-label="완료">✓</span>':steps(u).filter((_,i)=>isDone(u,i)).length+'/'+steps(u).length}</span></a>`).join('')}</div></details>`}).join('');if(cur&&cur!==B[0])$('.u.now')?.scrollIntoView({block:'center'})}
 /* 따라 말하기: 한 줄 들려주고 그 길이만큼 기다린다 */
 async function shadow(lines,els,btn){if(btn.dataset.on){stop();return}stop();const my=++tok,old=btn.textContent;btn.dataset.on=1;btn.textContent='그만하기';btn.classList.add('p');
  for(let i=0;i<lines.length&&my===tok;i++)for(let r=0;r<2&&my===tok;r++){els[i]?.classList.add('now');if(!r)els[i]?.scrollIntoView({block:'nearest'});const t=Date.now(),ok=await say(lines[i],{v:i%2});if(!ok||my!==tok){if(!ok)tok++;break}els[i]?.classList.add('me');await wait(Math.max(1300,(Date.now()-t)*1.25));els[i]?.classList.remove('me');if(r||my!==tok)els[i]?.classList.remove('now')}
  els.forEach(e=>e?.classList.remove('now','me'));delete btn.dataset.on;btn.textContent=old;btn.classList.remove('p')}
-const gloss=u=>u.nw?.length?`<h2>처음 나오는 말</h2><p class="m">대화와 예문, 읽기에 나오지만 단어 회차에는 없는 말이에요. 외우지 않아도 돼요.</p><ul class="nw">${u.nw.map(w=>`<li><button data-say="${esc(w[0])}"><b lang="${LG}">${L==='es'?mk(w[0]):w[0]}</b><span class="m">${w[1]?w[1]+' ':''}${w[2]}</span></button></li>`).join('')}</ul>`:'';
+const gloss=u=>u.nw?.length?`<h2>처음 나오는 말</h2><p class="m">외우지 않아도 돼요.</p><ul class="nw">${u.nw.map(w=>`<li><button data-say="${esc(w[0])}"><b lang="${LG}">${L==='es'?mk(w[0]):w[0]}</b><span class="m">${w[1]?w[1]+' ':''}${w[2]}</span></button></li>`).join('')}</ul>`:'';
 /* 표 */
-function table(){const t=X.tab;A.innerHTML=`<h1>${SITE.tn}</h1><p>외우는 곳이 아니라 막힐 때 찾아보는 곳이에요. 누르면 소리가 나요.</p>${L==='es'?'<h2>알파벳</h2>'+abc(B[0].ab):chart()}${t.map(s=>`<h2>${s.h}</h2>${s.p?`<p class="m">${s.p}</p>`:''}<div class="sc"><table><thead><tr>${s.head.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${s.rows.map(r=>`<tr>${r.map((c,i)=>`<td>${s.c[i]==='s'?`<button lang="${LG}" data-say="${esc(c)}">${c}</button>`:c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`).join('')}`;
+function table(){const t=X.tab;A.innerHTML=`<h1>${SITE.tn}</h1><p>막힐 때 찾아보세요. 누르면 소리가 나요.</p>${L==='es'?'<h2>알파벳</h2>'+abc(B[0].ab):chart()}${t.map(s=>`<h2>${s.h}</h2>${s.p?`<p class="m">${s.p}</p>`:''}<div class="sc"><table><thead><tr>${s.head.map(h=>`<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${s.rows.map(r=>`<tr>${r.map((c,i)=>`<td>${s.c[i]==='s'?`<button lang="${LG}" data-say="${esc(c)}">${c}</button>`:c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`).join('')}`;
  if(L==='zh')A.querySelector('.pt').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;const k=b.dataset.p,a=X.py[k];$('.tn').innerHTML=`<div class="row"><b style="font-size:20px">${k}</b>${a.map((c,i)=>c?`<button data-say="${c}">${tone(k,i+1)} <span lang="zh-CN">${c}</span></button>`:'').join('')}</div>`;const f=a.find(c=>c);if(f)say(f)}}
 const abc=a=>`<div class="ab">${a.map(x=>`<button data-say="${x[1]}. ${x[3]}"><b>${x[0]}</b><span>${x[1]} <span class="m">${x[2]}</span></span><span class="m" lang="es-ES">${x[3]} <span lang="ko">${x[4]}</span></span></button>`).join('')}</div>`;
 const IN=['','b','p','m','f','d','t','n','l','g','k','h','j','q','x','zh','ch','sh','r','z','c','s'],FI=['a','o','e','i','u','ü','ai','ei','ao','ou','an','en','ang','eng','ong','er','ia','ie','iao','iu','ian','in','iang','ing','iong','ua','uo','uai','ui','uan','un','uang','üe','üan','ün'];
 const syl=(i,f)=>{if(!i){const m={i:'yi',u:'wu','ü':'yu',iu:'you',ui:'wei',un:'wen',in:'yin',ing:'ying',ong:'weng','üe':'yue','üan':'yuan','ün':'yun'};return m[f]||(f[0]==='i'?'y'+f.slice(1):f[0]==='u'&&f.length>1?'w'+f.slice(1):f)}if('jqx'.includes(i)){if(/^u/.test(f))return'';return i+f.replace('ü','u')}return i+f};
 function tone(s,t){const M={a:'āáǎà',o:'ōóǒò',e:'ēéěè',i:'īíǐì',u:'ūúǔù','ü':'ǖǘǚǜ'};let k=s.search(/a/);if(k<0)k=s.search(/[oe]/);if(k<0)k=Math.max(s.lastIndexOf('i'),s.lastIndexOf('u'),s.lastIndexOf('ü'));return s.slice(0,k)+M[s[k]][t-1]+s.slice(k+1)}
 const chart=()=>`<h2>병음 전체 표</h2><p class="m">세로는 첫소리, 가로는 나머지 소리예요. 옆으로 밀어서 보고, 누르면 성조별 글자를 들을 수 있어요.</p><div class="sc"><table class="pt"><thead><tr><th></th>${FI.map(f=>`<th scope="col">${f}</th>`).join('')}</tr></thead><tbody>${IN.map(i=>`<tr><th scope="row">${i||'없음'}</th>${FI.map(f=>{const k=syl(i,f);return`<td>${k&&X.py[k]?`<button data-p="${k}">${k}</button>`:''}</td>`}).join('')}</tr>`).join('')}</tbody></table></div><div class="tn" role="status"></div>`;
+function ot(){S.set.ot=1;save();const n=next();A.innerHTML=`<h1>시작하기 전에</h1><p class="m">3분이면 읽어요.</p><div class="ot">${X.ot.map((g,i)=>`<h2>${i+1}. ${g[0]}</h2>${g[1]}`).join('')}</div><div class="done">${n?`<a class="b p" href="#unit-${n.u.id}-${n.i+1}">${n.u===B[0]&&!n.i?'첫 과 시작하기':'이어서 공부하기'}</a>`:''}<a class="b" href="#plan">전체 과정 보기</a></div>`}
 function guide(){A.innerHTML=`<h1>공부하는 법</h1>${X.guide.map(g=>`<h2>${g[0]}</h2>${g[1]}`).join('')}`}
 /* 시험 공통: 끝날 때까지 정답을 보여 주지 않는다 */
 let clk;const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
@@ -224,8 +226,8 @@ let wq='';
 function words(){A.innerHTML=`<h1>단어장</h1><label class="m" for="ws">${L==='zh'?'한자, 뜻, 병음':'단어나 뜻'}으로 찾기</label><input type="search" id="ws" autocapitalize="off" autocomplete="off"><div class="card" id="wr" style="margin-top:12px"></div>${L==='zh'?'<p class="m">획순 자료: Make Me a Hanzi와 Hanzi Writer, <a href="strokes/ARPHICPL.txt">Arphic Public License</a></p>':''}`;
  const n2=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\s]/g,'').normalize('NFC');const go=()=>{const k=n2(wq),a=Object.entries(V).filter(([x,v])=>!k||n2(v.slice(0,3).join('|')).includes(k)),n=a.filter(([x])=>S.srs[x]).length;$('#wr').innerHTML=`<p class="m" role="status">${a.length}개, 그중 배운 단어 ${n}개</p>`+a.slice(0,80).map(([x,v])=>`<div class="wl">${pb(sv(v))}<div>${Tv(v)}<div class="m">${v[2]}</div></div>${L==='zh'&&/[\u4e00-\u9fff]/.test(v[0])?`<button data-hz="${v[0]}">획순</button>`:''}</div>`).join('')+(a.length>80?'<p class="m" style="margin-top:12px">더 있어요. 찾기로 좁혀 보세요.</p>':a.length?'':'<p>찾는 단어가 아직 교재에 없어요.</p>')};
  $('#ws').value=wq;$('#ws').oninput=e=>{wq=e.target.value;go()};go()}
-function route(){stop();clearInterval(clk);A.onclick=null;const h=location.hash.slice(1)||'home',p=h.split('-');if(p[0]==='plan')plan();else if(p[0]==='unit')unit(p[1]||'',+p[2]||0);else if(p[0]==='table')table();else if(p[0]==='guide')guide();else if(p[0]==='exam')p[1]&&L==='es'?topic(p[1]):exam();else if(h==='review')review();else if(h==='words')words();else home();
+function route(){stop();clearInterval(clk);A.onclick=null;const h=location.hash.slice(1)||'home',p=h.split('-');if(p[0]==='plan')plan();else if(p[0]==='unit')unit(p[1]||'',+p[2]||0);else if(p[0]==='table')table();else if(p[0]==='guide')guide();else if(p[0]==='ot')ot();else if(p[0]==='exam')p[1]&&L==='es'?topic(p[1]):exam();else if(h==='review')review();else if(h==='words')words();else home();
  $('#dlg').open&&$('#dlg').close();const on={unit:'plan',guide:'plan',words:'review'}[p[0]]||p[0];document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+on));if(p[0]!=='plan')scrollTo(0,0)}
 const get=f=>fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()});
-Promise.all([get(L+'.json'),...SITE.files.map(f=>get(f+'.json'))]).then(([b,...x])=>{B=b;SITE.files.forEach((f,i)=>X[f]=x[i]);X.guide=X.tab.guide;X.tab=X.tab.tab;for(const u of b)for(const v of u.v||[])V[key(v)]??=v;addEventListener('hashchange',route);route()}).catch(e=>{console.error(e);A.innerHTML='<h1>'+SITE.name+'</h1><p>교재를 불러오지 못했어요. 새로고침해 주세요.</p>'});
+Promise.all([get(L+'.json'),...SITE.files.map(f=>get(f+'.json'))]).then(([b,...x])=>{B=b;SITE.files.forEach((f,i)=>X[f]=x[i]);X.guide=X.tab.guide;X.ot=X.tab.ot;X.tab=X.tab.tab;for(const u of b)for(const v of u.v||[])V[key(v)]??=v;addEventListener('hashchange',route);route()}).catch(e=>{console.error(e);A.innerHTML='<h1>'+SITE.name+'</h1><p>교재를 불러오지 못했어요. 새로고침해 주세요.</p>'});
 }
